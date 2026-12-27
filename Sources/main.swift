@@ -162,7 +162,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         add("설정…", #selector(openSettings), to: menu, key: ",")
         add("업데이트 확인…", #selector(checkUpdates), to: menu)
         menu.addItem(.separator())
-        add(settings.launchAtLogin ? "종료 (다음 로그인 때 다시 켜짐)" : "종료", #selector(quit), to: menu)
+        add(LoginLaunch.quitTitle(launchAtLogin: settings.launchAtLogin, registered: agent.status == .enabled), #selector(quit), to: menu)
     }
 
     // Dock에 표시할 때 화면 위 메뉴 막대에 나오는 메뉴

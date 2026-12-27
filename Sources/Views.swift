@@ -80,6 +80,9 @@ private struct GeneralTab: View {
             }
             Section("앱") {
                 Toggle("로그인 시 실행", isOn: launch)
+                if settings.launchAtLogin && !registered {
+                    Note("시스템 설정의 로그인 항목에서 ClickNoDrag가 꺼져 있어 로그인할 때 켜지지 않습니다. 위 스위치를 누르면 그 설정이 열립니다.")
+                }
                 Toggle("Dock에 아이콘 보이기", isOn: $settings.showInDock)
                     .help("끄면 메뉴 막대에만 나타납니다")
                 Toggle("자동으로 업데이트 확인", isOn: $settings.autoCheckUpdates)

@@ -20,6 +20,11 @@ enum LoginLaunch {
         return true
     }
 
+    /// 종료 메뉴 이름. 시스템 설정의 로그인 항목에서 꺼 두면 설정이 켜져 있어도 로그인 때 켜지지 않는다.
+    static func quitTitle(launchAtLogin: Bool, registered: Bool) -> String {
+        launchAtLogin && registered ? "종료 (다음 로그인 때 다시 켜짐)" : "종료"
+    }
+
     /// 재시동과 로그인마다 달라지는 값
     static func currentSession() -> String {
         var size = 0

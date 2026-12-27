@@ -47,6 +47,9 @@ check(LoginLaunch.shouldRun(ud, launchAtLogin: false, session: "A"), "꺼짐: �
 check(LoginLaunch.shouldRun(ud, launchAtLogin: false, session: "A", now: later), "꺼짐: 같은 세션의 재실행은 유지")
 check(!LoginLaunch.shouldRun(ud, launchAtLogin: false, session: "B", now: later), "꺼짐: 다음 로그인 때는 끝냄")
 check(LoginLaunch.shouldRun(ud, launchAtLogin: true, session: "B", now: later), "켜짐: 로그인 때 실행")
+check(LoginLaunch.quitTitle(launchAtLogin: true, registered: true).contains("다시 켜짐"), "종료 메뉴: 로그인 때 켜질 때만 안내")
+check(LoginLaunch.quitTitle(launchAtLogin: true, registered: false) == "종료"
+      && LoginLaunch.quitTitle(launchAtLogin: false, registered: true) == "종료", "종료 메뉴: 로그인 항목이나 설정이 꺼져 있으면 종료만")
 check(LoginLaunch.currentSession() == LoginLaunch.currentSession() && LoginLaunch.currentSession().count > 30, "세션 값이 안정적")
 UserDefaults.standard.removePersistentDomain(forName: suite)
 f.down(button: 0, at: o, time: 0, threshold: 3); f.down(button: 3, at: o, time: 0, threshold: 8)
